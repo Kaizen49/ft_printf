@@ -6,7 +6,7 @@
 /*   By: selkasba <selkasba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:19:25 by selkasba          #+#    #+#             */
-/*   Updated: 2026/12/01 21:21:04 by selkasba         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:53:44 by selkasba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,26 +19,27 @@ int	ft_check(char c, va_list ar)
 	count = 0;
 	if (c == '%')
 		count += ft_putchar('%');
-	if (c == 'c')
+	else if (c == 'c')
 		count += ft_putchar(va_arg(ar, int));
-	if (c == 'u')
+	else if (c == 'u')
 		count += ft_putnbr(va_arg(ar, unsigned int));
-	if (c == 'd' || c == 'i')
+	else if (c == 'd' || c == 'i')
 		count += ft_putnbr(va_arg(ar, int));
-	if (c == 's')
+	else if (c == 's')
 		count += ft_putstr(va_arg(ar, char *));
-	if (c == 'x' || c == 'X')
-		count += ft_puthex(va_arg(ar, int), c);
-	if (c == 'p')
+	else if (c == 'x' || c == 'X')
+		count += ft_puthex(va_arg(ar, unsigned int), c);
+	else if (c == 'p')
 		count += ft_putpointer((unsigned long) va_arg(ar, void *));
 	return (count);
 }
 
-int	ft_printf(char *s, ...)
+int	ft_printf(const char *s, ...)
 {
 	va_list	arg;
 	int		i;
 	int		count;
+	int		res;
 
 	va_start(arg, s);
 	i = 0;
@@ -49,12 +50,13 @@ int	ft_printf(char *s, ...)
 			return (-1);
 		if (s[i] == '%')
 		{
-			count += ft_check(s[i + 1], arg);
+			res = ft_check(s[i + 1], arg);
+			count += res;
 			i++;
 		}
 		else
 			count += write(1, &s[i], 1);
 		i++;
 	}
-	return (count);
+	return (va_end(arg), count);
 }

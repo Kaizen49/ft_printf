@@ -6,7 +6,7 @@
 /*   By: selkasba <selkasba@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:19:38 by selkasba          #+#    #+#             */
-/*   Updated: 2026/12/01 21:27:10 by selkasba         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:15:22 by selkasba         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ int	ft_putnbr(long n)
 	char	c;
 	int		count;
 
+	count = 0;
 	if (n < 0)
 	{
 		n = -n;
@@ -44,6 +45,11 @@ int	ft_putstr(char *s)
 	int	i;
 	int	count;
 
+	if (!s)
+	{
+		write (1, "(null)", 6);
+		return (6);
+	}
 	i = 0;
 	count = 0;
 	while (s[i])

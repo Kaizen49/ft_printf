@@ -21,6 +21,6 @@ int	ft_putstr(char *s);
 int	ft_puthex(unsigned long n, char format);
 int	ft_putpointer(unsigned long n);
 int	ft_check(char c, va_list ar);
-int	ft_printf(char *s, ...);
+int	ft_printf(const char *s, ...);
 
 #endif
